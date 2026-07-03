@@ -4,7 +4,7 @@
 
 Crear una tabla DynamoDB con clave primaria compuesta, entender la diferencia entre **Partition Key** y **Sort Key**, y dominar las operaciones CRUD básicas vía CLI — sentando las bases conceptuales antes de entrar en índices secundarios y Streams.
 
-## El concepto que hay que dejar claro antes de la práctica: claves primarias en DynamoDB
+## Claves primarias en DynamoDB
 
 A diferencia de RDS (donde la clave primaria es solo un identificador único), en DynamoDB **la clave primaria determina cómo se distribuyen físicamente los datos** y qué consultas son eficientes:
 
