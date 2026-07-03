@@ -165,8 +165,9 @@ aws dynamodb get-item --table-name $TABLE_NAME --key '{
 ```bash
 aws dynamodb update-item --table-name $TABLE_NAME \
   --key '{"cliente_id": {"S": "C001"}, "pedido_id": {"S": "P001"}}' \
-  --update-expression "SET total = :nuevo_total" \
+  --update-expression "SET #t = :nuevo_total" \
   --condition-expression "estado = :estado_esperado" \
+  --expression-attribute-names '{"#t": "total"}' \
   --expression-attribute-values '{":nuevo_total": {"N": "899.99"}, ":estado_esperado": {"S": "enviado"}}' \
   --region eu-west-1
 ```
@@ -176,10 +177,10 @@ Este `--condition-expression` es un patrón muy usado en producción: solo aplic
 ## Paso 6: DELETE
 
 ```bash
-aws dynamodb delete-item --table-name $TABLE_NAME --key '{
-  "cliente_id": {"S": "C002"},
-  "pedido_id": {"S": "P003"}
-}' --region eu-west-1
+aws dynamodb get-item --table-name $TABLE_NAME --key '{
+  "cliente_id": {"S": "C001"},
+  "pedido_id": {"S": "P001"}
+}' --region eu-west-1 --query "Item.total"
 ```
 
 Verifica que ya no existe:
