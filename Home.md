@@ -177,7 +177,7 @@ Este `--condition-expression` es un patrón muy usado en producción: solo aplic
 ## Paso 6: DELETE
 
 ```bash
-aws dynamodb get-item --table-name $TABLE_NAME --key '{
+aws dynamodb delete-item --table-name $TABLE_NAME --key '{
   "cliente_id": {"S": "C001"},
   "pedido_id": {"S": "P001"}
 }' --region eu-west-1 --query "Item.total"
