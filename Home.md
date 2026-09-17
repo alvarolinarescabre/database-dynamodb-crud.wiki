@@ -188,7 +188,7 @@ Verifica que ya no existe:
 ```bash
 aws dynamodb query --table-name $TABLE_NAME \
   --key-condition-expression "cliente_id = :cid" \
-  --expression-attribute-values '{":cid": {"S": "C002"}}' \
+  --expression-attribute-values '{":cid": {"S": "C001"}}' \
   --region eu-west-1
 ```
 
